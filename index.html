@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerradura RFID - Arduino Project</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <span class="hero-emoji">🔐</span>
+            <h1>Cerradura RFID con Arduino</h1>
+            <p>Sistema Inteligente de Control de Acceso</p>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <!-- Descripción -->
+        <div class="card">
+            <h2 class="card-title">Descripción del Proyecto</h2>
+            <p style="margin-bottom: 1.5rem;">Este proyecto implementa un sistema de cerradura inteligente controlado
+                por tarjetas RFID. Cuando se acerca una tarjeta autorizada al sensor, el sistema abre la puerta
+                automáticamente mediante un servomotor y enciende una luz indicadora.</p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🚪</div>
+                    <span>Abre la puerta mediante un servomotor</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <span>Enciende una luz indicadora LED</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <span>Verifica la identidad de la tarjeta RFID</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <span>Proporciona acceso seguro y automatizado</span>
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem;"><strong>Estado del sistema:</strong> <span class="badge">✓ Operativo</span>
+            </p>
+        </div>
+
+        <!-- Componentes -->
+        <div class="card">
+            <h2 class="card-title">Componentes Utilizados</h2>
+
+            <div class="components-grid">
+                <div class="component-box">
+                    <h3>Arduino Uno</h3>
+                    <p>Microcontrolador principal que gestiona todo el sistema de control</p>
+                </div>
+
+                <div class="component-box">
+                    <h3>Módulo RFID RC522</h3>
+                    <p>Sensor de identificación por radiofrecuencia para leer tarjetas y llaveros</p>
+                </div>
+
+                <div class="component-box">
+                    <h3>Servomotor</h3>
+                    <p>Motor que controla el mecanismo de apertura de la puerta (0° cerrado, 90° abierto)</p>
+                </div>
+
+                <div class="component-box">
+                    <h3>LED Indicador</h3>
+                    <p>Señal visual que indica cuando la puerta está abierta</p>
+                </div>
+
+                <div class="component-box">
+                    <h3>Resistencia 220Ω</h3>
+                    <p>Limita la corriente del LED para protegerlo</p>
+                </div>
+
+                <div class="component-box">
+                    <h3>Tarjeta/Llavero RFID</h3>
+                    <p>Dispositivo de identificación autorizado para acceder al sistema</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conexiones -->
+        <div class="card">
+            <h2 class="card-title">Tabla de Conexiones</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Pin del Componente</th>
+                            <th>Pin de Arduino</th>
+                            <th>Función</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>SDA (SS)</td>
+                            <td>Pin 10</td>
+                            <td>Selección de esclavo SPI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>SCK</td>
+                            <td>Pin 13</td>
+                            <td>Reloj SPI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>MOSI</td>
+                            <td>Pin 11</td>
+                            <td>Master Out Slave In</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>MISO</td>
+                            <td>Pin 12</td>
+                            <td>Master In Slave Out</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>RST</td>
+                            <td>Pin 9</td>
+                            <td>Reset del módulo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>VCC</td>
+                            <td>3.3V</td>
+                            <td>Alimentación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID RC522</strong></td>
+                            <td>GND</td>
+                            <td>GND</td>
+                            <td>Tierra</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servomotor</strong></td>
+                            <td>Señal (Naranja/Amarillo)</td>
+                            <td>Pin 7</td>
+                            <td>Control PWM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servomotor</strong></td>
+                            <td>VCC (Rojo)</td>
+                            <td>5V</td>
+                            <td>Alimentación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servomotor</strong></td>
+                            <td>GND (Marrón/Negro)</td>
+                            <td>GND</td>
+                            <td>Tierra</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LED</strong></td>
+                            <td>Ánodo (+)</td>
+                            <td>Pin 6 (con resistencia)</td>
+                            <td>Indicador luminoso</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LED</strong></td>
+                            <td>Cátodo (-)</td>
+                            <td>GND</td>
+                            <td>Tierra</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="diagram">
+                <h3>Diagrama Simplificado</h3>
+                <div class="diagram-content">
+                    Arduino Uno<br>
+                    ├─ Pin 10 → RFID (SDA)<br>
+                    ├─ Pin 13 → RFID (SCK)<br>
+                    ├─ Pin 11 → RFID (MOSI)<br>
+                    ├─ Pin 12 → RFID (MISO)<br>
+                    ├─ Pin 9 → RFID (RST)<br>
+                    ├─ Pin 7 → Servo (Señal)<br>
+                    ├─ Pin 6 → LED + Resistencia<br>
+                    ├─ 5V → Servo (VCC)<br>
+                    ├─ 3.3V → RFID (VCC)<br>
+                    └─ GND → Común
+                </div>
+            </div>
+        </div>
+
+        <!-- Funcionamiento -->
+        <div class="card">
+            <h2 class="card-title">Funcionamiento del Sistema</h2>
+
+            <h3 style="color: #c4b5fd; margin: 1.5rem 0 1rem;">Proceso de Operación</h3>
+            <ol>
+                <li><strong>Inicialización:</strong> El sistema se enciende y el servomotor se posiciona en 0° (puerta
+                    cerrada)</li>
+                <li><strong>Espera:</strong> El sensor RFID queda en modo de escucha esperando una tarjeta</li>
+                <li><strong>Detección:</strong> Cuando se acerca una tarjeta, el sensor lee su ID único</li>
+                <li><strong>Verificación:</strong> El Arduino compara el ID leído con el ID maestro autorizado</li>
+                <li><strong>Acceso Concedido:</strong> Si coincide, el servomotor gira a 90° (abre la puerta) y el LED
+                    se enciende</li>
+                <li><strong>Cierre:</strong> Después de unos segundos, el servo vuelve a 0° y el LED se apaga</li>
+                <li><strong>Acceso Denegado:</strong> Si el ID no coincide, el sistema permanece cerrado</li>
+            </ol>
+
+            <h3 style="color: #c4b5fd; margin: 2rem 0 1rem;">Características de Seguridad</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🔑</div>
+                    <span>Verificación de ID única por tarjeta</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔐</div>
+                    <span>Comunicación encriptada mediante protocolo SPI</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <span>Tiempo de respuesta rápido (menos de 1 segundo)</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔋</div>
+                    <span>Bajo consumo energético en modo espera</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Código -->
+        <div class="card">
+            <h2 class="card-title">Código Arduino</h2>
+
+            <p style="margin-bottom: 1.5rem;">A continuación se muestra el código completo del proyecto:</p>
+
+            <div class="code-block">
+                <pre>/*
+/*
+ * Proyecto: Cerradura RFID con Servo y LEDs (Lógica Inversa)
+ * ID Autorizado: E1 5E 0A 05
+ *
+ * --- CONEXIONES RFID ---
+ * SDA (SS)  -> Pin 10
+ * SCK       -> Pin 13
+ * MOSI      -> Pin 11
+ * MISO      -> Pin 12
+ * RST       -> Pin 9
+ * Servo     -> Pin 7
+ *
+ * --- CONEXIONES EXTRA ---
+ * LED ROJO  -> Pin 4   (Siempre encendido, se apaga cuando se abre)
+ * LED VERDE -> Pin 2   (Se enciende solo cuando se abre)
+ * ZUMBADOR  -> Pin 3
+ */
+
+#include <SPI.h>
+#include <MFRC522.h>
+#include <Servo.h>
+
+
+
+// =========================================================
+// ============ CONFIGURACIÓN DE PINES =====================
+// =========================================================
+
+#define SS_PIN 10
+#define RST_PIN 9
+#define SERVO_PIN 7
+
+#define LED_ROJO 4     // Indicador de bloqueo (encendido por defecto)
+#define LED_VERDE 2    // Indicador de acceso permitido
+#define ZUMBADOR 3     // Para sonidos de alerta y confirmación
+
+
+
+// =========================================================
+// ============ DECLARACIÓN DE OBJETOS =====================
+// =========================================================
+
+MFRC522 rfid(SS_PIN, RST_PIN);  // Objeto lector RFID
+Servo miServo;                  // Objeto para controlar el servo
+
+// UID autorizado – Cambiar si usás otra tarjeta
+byte tarjetaMaestra[4] = {0xE1, 0x5E, 0x0A, 0x05}; 
+
+
+
+// =========================================================
+// ======================= SETUP ===========================
+// =========================================================
+
+void setup() {
+  Serial.begin(9600);          // Comunicación serial
+  SPI.begin();                 // Iniciar bus SPI
+  rfid.PCD_Init();             // Inicializar lector RFID
+  miServo.attach(SERVO_PIN);   // Asociar pin al servo
+
+  // Pines del sistema físico
+  pinMode(LED_ROJO, OUTPUT);
+  pinMode(LED_VERDE, OUTPUT);
+  pinMode(ZUMBADOR, OUTPUT);
+
+  // ------- ESTADO INICIAL DEL SISTEMA -------
+  miServo.write(0);             // Servo en posición cerrada
+  digitalWrite(ZUMBADOR, LOW);  // Zumbador apagado
+
+  // Lógica inversa pedida:
+  digitalWrite(LED_VERDE, LOW); // Verde apagado
+  digitalWrite(LED_ROJO, HIGH); // Rojo encendido (espera)
+
+  Serial.println("Sistema Listo.");
+  Serial.println("LED Rojo ENCENDIDO en Pin 4.");
+}
+
+
+
+// =========================================================
+// ======================= LOOP ============================
+// =========================================================
+
+void loop() {
+  // 1. Comprobar si hay una nueva tarjeta presente
+  if (!rfid.PICC_IsNewCardPresent())
+    return;
+
+  // 2. Intentar leer el UID de esa tarjeta
+  if (!rfid.PICC_ReadCardSerial())
+    return;
+
+  // 3. Comparar el UID leído con el UID maestro
+  if (compararUID(rfid.uid.uidByte, tarjetaMaestra)) {
+    Serial.println(">> ACCESO CONCEDIDO <<");
+    abrirPuerta();                 // Ejecutar animación de acceso
+  } else {
+    Serial.println(">> ACCESO DENEGADO <<");
+    accesoDenegado();              // Ejecutar animación de error
+  }
+
+  // 4. Terminar comunicación con esa tarjeta
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+}
+
+
+
+// =========================================================
+// ============ FUNCIÓN DE APERTURA DE PUERTA ==============
+// =========================================================
+
+void abrirPuerta() {
+  // --- CAMBIO DE LUCES ---
+  digitalWrite(LED_ROJO, LOW);    // Apagar LED rojo (estado abierto)
+  digitalWrite(LED_VERDE, HIGH);  // Encender LED verde (acceso permitido)
+
+  // --- SONIDO + ACCIÓN ---
+  tone(ZUMBADOR, 2000, 500);      // Sonido agudo por 0.5 seg
+  miServo.write(90);              // Abrir puerta (giro del servo)
+
+  // --- ESPERA CON PUERTA ABIERTA ---
+  delay(3000);                    // Mantener abierta 3 segundos
+
+  // --- VOLVER AL ESTADO NORMAL ---
+  miServo.write(0);               // Cerrar puerta
+  digitalWrite(LED_VERDE, LOW);   // Apagar LED verde
+  digitalWrite(LED_ROJO, HIGH);   // Encender LED rojo nuevamente
+}
+
+
+
+// =========================================================
+// ========= FUNCIÓN DE ACCESO DENEGADO =====================
+// =========================================================
+
+void accesoDenegado() {
+  // Parpadeo del LED rojo + sonido grave
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(LED_ROJO, LOW);      // Apaga
+    tone(ZUMBADOR, 500, 100);         // Sonido grave de error
+    delay(100);
+    digitalWrite(LED_ROJO, HIGH);     // Prende
+    delay(100);
+  }
+}
+
+
+
+// =========================================================
+// ========= FUNCIÓN DE COMPARAR UID RFID ===================
+// =========================================================
+
+boolean compararUID(byte *lectura, byte *maestro) {
+  // Compara byte por byte los 4 valores del UID
+  for (byte i = 0; i < 4; i++) {
+    if (lectura[i] != maestro[i]) {
+      return false;    // Si uno difiere → no coincide
+    }
+  }
+  return true;         // Si todos coinciden → acceso permitido
+}
+</pre>
+            </div>
+
+            <h3 style="color: #c4b5fd; margin: 2rem 0 1rem;">Pasos para Configurar tu Tarjeta</h3>
+            <ol>
+                <li>Sube el código a tu Arduino</li>
+                <li>Abre el Monitor Serial (9600 baudios)</li>
+                <li>Acerca tu tarjeta o llavero al sensor RFID</li>
+                <li>Copia el ID que aparece en el monitor</li>
+                <li>Reemplaza los valores en la línea de <code>tarjetaMaestra[]</code></li>
+                <li>Vuelve a subir el código al Arduino</li>
+            </ol>
+
+            <div class="alert">
+                <strong>⚠️ Nota Importante</strong>
+                <div class="alert-content">
+                    Asegúrate de que el módulo RFID esté conectado a 3.3V, no a 5V, para evitar daños permanentes en el
+                    sensor.
+                </div>
+            </div>
+        </div>
+
+        <!-- Final -->
+        <div class="card" style="text-align: center;">
+            <h2 class="card-title" style="justify-content: center;">Proyecto Final</h2>
+            <p style="margin: 1rem 0;">Este proyecto forma parte del portfolio de desarrollo y prototipado electrónico.
+            </p>
+            <p style="color: #94a3b8;">Desarrollado con Arduino, RFID RC522 y Servomotor</p>
+
+            <div class="button-group">
+                <button class="btn" onclick="window.print()">📄 Imprimir Proyecto</button>
+                <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Volver Arriba</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Proyecto Cerradura RFID con Arduino</p>
+        <p style="margin-top: 0.5rem; color: #94a3b8;">Sistema de Control de Acceso Inteligente</p>
+    </footer>
+</body>
+
+</html>
